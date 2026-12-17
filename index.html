@@ -524,9 +524,13 @@
         </div>
 
         <div class="card">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
             <h3 style="margin:0;font-size:17.5px;font-weight:900;color:var(--tj-jade);" id="room-live-title">🟢 第 1 組即時在線名單</h3>
-            <button class="btn btn-soft btn-sm" onclick="copyRoomLink()" data-i18n="btnCopyLink">🔗 複製此組連結</button>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="btn btn-soft btn-sm" onclick="copyRoomLink()" data-i18n="btnCopyLink">🔗 複製此組連結</button>
+              <button class="btn btn-outline btn-sm" id="btn-leave-room" style="display:none;color:var(--tj-vermilion);border-color:#f0c6be;" onclick="leaveCurrentRoom()" data-i18n="btnLeaveRoom">🚪 退出此組</button>
+              <button class="btn btn-outline btn-sm" id="btn-reset-room" onclick="openResetModal()" data-i18n="btnResetRoom">🔄 重置本組</button>
+            </div>
           </div>
           <div class="live-room-box">
             <div style="font-size:12.5px;color:var(--tj-ink-soft);" data-i18n="lobbyRoomHint">日本同學用手機或電腦打開同一個連結、選同一組並輸入自己的名字，就會立刻出現在這裡（完全不怕拼錯名字！）。</div>
@@ -876,6 +880,19 @@
       <div class="lightbox-caption">
         <div id="lightbox-title" style="font-size:17px;font-weight:900;margin-bottom:4px;"></div>
         <div id="lightbox-desc" style="font-size:13px;color:rgba(255,255,255,0.84);line-height:1.55;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESET ROOM CONFIRMATION MODAL -->
+  <div class="modal-backdrop" id="reset-modal" onclick="if(event.target===this) closeResetModal()">
+    <div class="modal-dialog" style="max-width:480px;">
+      <button class="modal-close" onclick="closeResetModal()" aria-label="Close">✕</button>
+      <h3 style="margin:0 0 10px;font-size:20px;font-weight:900;color:var(--tj-vermilion);" id="reset-modal-title">⚠️ 確定要重置本組進度嗎？</h3>
+      <p style="font-size:13.5px;color:var(--tj-ink-soft);line-height:1.65;margin:0 0 18px;" id="reset-modal-desc"></p>
+      <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;">
+        <button class="btn btn-outline" onclick="closeResetModal()" id="btn-reset-cancel">取消</button>
+        <button class="btn btn-primary" onclick="confirmResetCurrentRoom()" id="btn-reset-confirm">🗑️ 確定清空本組資料</button>
       </div>
     </div>
   </div>
@@ -1441,11 +1458,109 @@
       playTone("tick");
     }
 
+    async function removeMeFromGroup(groupNum) {
+      if (localState.firebaseUrl) {
+        try {
+          await fetch(`${localState.firebaseUrl}/rooms/g${groupNum}/members/${MY_UID}.json`, { method: "DELETE" });
+        } catch (e) {}
+      } else {
+        const oldKey = `nk_room_g${groupNum}`;
+        try {
+          const raw = safeLocalGet(oldKey);
+          const parsed = raw ? JSON.parse(raw) : null;
+          if (parsed?.members?.[MY_UID]) {
+            delete parsed.members[MY_UID];
+            safeLocalSet(oldKey, JSON.stringify(parsed));
+            bcChannel?.postMessage({ key: oldKey, room: parsed });
+          }
+        } catch (e) {}
+      }
+    }
+
     function setGroupNum(n) {
+      if (n === localState.groupNum) return;
+      const oldGroup = localState.groupNum;
+      const wasInOld = !!room.members?.[MY_UID];
+      if (wasInOld) {
+        delete room.members[MY_UID];
+        removeMeFromGroup(oldGroup);
+      }
       localState.groupNum = n;
       localState.joined = false;
       playTone("tick");
       connectRoom();
+      if (wasInOld) {
+        showToast(t(
+          `🔄 已自動退出第 ${oldGroup} 組，切換至第 ${n} 組！`,
+          `🔄 第${oldGroup}班から自動退出し、第${n}班へ移動しました！`,
+          `🔄 Auto-left Group ${oldGroup} and switched to Group ${n}!`
+        ));
+      }
+    }
+
+    function leaveCurrentRoom() {
+      if (!room.members?.[MY_UID]) return;
+      const g = localState.groupNum;
+      localState.joined = false;
+      playTone("tick");
+      syncWrite(`members/${MY_UID}`, null);
+      showToast(t(
+        `🚪 已退出第 ${g} 組名單！`,
+        `🚪 第${g}班から退出しました！`,
+        `🚪 Left Group ${g}!`
+      ));
+    }
+
+    function openResetModal() {
+      const g = localState.groupNum;
+      document.getElementById("reset-modal-title").textContent = t(
+        `⚠️ 確定要重置「第 ${g} 組」嗎？`,
+        `⚠️「第${g}班」をリセットしますか？`,
+        `⚠️ Reset Group ${g}?`
+      );
+      document.getElementById("reset-modal-desc").textContent = t(
+        `這會清空第 ${g} 組的線上名單、全部遊戲進度、3D 校園尋寶紀錄與台南景點投票（不會影響其他組別）。適合在彩排測試結束或換下一批同學時使用！`,
+        `第${g}班のメンバー一覧・ゲーム進行・3D探検・台南スポット投票をすべて初期化します（他の班には影響しません）。テスト後や次のクラス用に便利です！`,
+        `This clears Group ${g}'s roster, game progress, 3D campus hunt, and Tainan votes (other groups are untouched). Great after rehearsal tests!`
+      );
+      document.getElementById("btn-reset-cancel").textContent = t("取消", "キャンセル", "Cancel");
+      document.getElementById("btn-reset-confirm").textContent = t(
+        `🗑️ 確定清空第 ${g} 組資料`,
+        `🗑️ 第${g}班のデータをリセット`,
+        `🗑️ Yes, Reset Group ${g}`
+      );
+      document.getElementById("reset-modal").classList.add("open");
+      playTone("tick");
+    }
+
+    function closeResetModal() {
+      document.getElementById("reset-modal")?.classList.remove("open");
+    }
+
+    async function confirmResetCurrentRoom() {
+      const g = localState.groupNum;
+      closeResetModal();
+      const fresh = createDefaultRoom();
+      localState.joined = false;
+      localState.selectedTaiwanId = null;
+      mergeRoomPatch(fresh);
+      if (localState.firebaseUrl) {
+        try {
+          await fetch(`${localState.firebaseUrl}/rooms/g${g}.json`, { method: "DELETE" });
+        } catch (e) {
+          showToast(t("⚠️ 雲端重置暫時失敗，請稍後再試", "⚠️ クラウドのリセットに失敗しました", "⚠️ Cloud reset failed; please try again"));
+          return;
+        }
+      } else {
+        safeLocalSet(getRoomKey(), JSON.stringify(fresh));
+        try { bcChannel?.postMessage({ key: getRoomKey(), room: fresh }); } catch (e) {}
+      }
+      playTone("correct");
+      showToast(t(
+        `✨ 第 ${g} 組已全部清空歸零，可以重新開始！`,
+        `✨ 第${g}班をリセットしました！新しくスタートできます！`,
+        `✨ Group ${g} has been reset and is ready for a fresh start!`
+      ));
     }
 
     function joinCurrentRoom() {
@@ -1510,6 +1625,8 @@
         `🟢 グループ ${localState.groupNum} オンラインメンバー`,
         `🟢 Group ${localState.groupNum} Live Roster`
       );
+      const leaveBtn = document.getElementById("btn-leave-room");
+      if (leaveBtn) leaveBtn.style.display = room.members?.[MY_UID] ? "" : "none";
 
       const members = Object.values(room.members || {});
       const tws = members.filter(m => m.side === "tw"), jps = members.filter(m => m.side === "jp");
@@ -2676,7 +2793,7 @@
       document.getElementById("photo-lightbox")?.classList.remove("open");
     }
     window.addEventListener("keydown", e => {
-      if (e.key === "Escape") { closePhotoLightbox(); closeSyncModal(); }
+      if (e.key === "Escape") { closePhotoLightbox(); closeSyncModal(); closeResetModal(); }
     });
 
     function openSyncModal() { document.getElementById("firebase-url-input").value = localState.firebaseUrl; document.getElementById("sync-modal").classList.add("open"); }
@@ -2739,6 +2856,8 @@
       btnSim: { "zh-jp": "🤖 加入模擬日本隊友（單機試玩用）", jp: "🤖 テスト用メンバーを追加", en: "🤖 Add Demo Teammates" },
       btnSyncCfg: { "zh-jp": "☁️ 設定 Firebase 跨國連線", jp: "☁️ Firebase 同期設定", en: "☁️ Firebase Sync Setup" },
       btnCopyLink: { "zh-jp": "🔗 複製此組連結", jp: "🔗 ルームリンクをコピー", en: "🔗 Copy Group Link" },
+      btnLeaveRoom: { "zh-jp": "🚪 退出此組", jp: "🚪 退出する", en: "🚪 Leave Group" },
+      btnResetRoom: { "zh-jp": "🔄 重置本組", jp: "🔄 班をリセット", en: "🔄 Reset Group" },
       lobbyRoomHint: {
         "zh-jp": "日本同學用手機或電腦打開同一個連結、選同一組並輸入自己的名字，就會立刻出現在這裡（完全不怕拼錯名字！）。",
         jp: "同じリンクを開いて同じ班に参加すると、みんなのアイコンと名前がリアルタイムで表示されます！",
