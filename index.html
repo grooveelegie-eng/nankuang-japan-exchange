@@ -824,16 +824,18 @@
           </div>
         </div>
         <div class="card">
-          <h3 style="margin:0 0 8px;font-size:18px;font-weight:900;" data-i18n="posterPanelTitle">🎨 共同客製小組紀念海報（即時同步！）</h3>
-          <div style="font-size:12.5px;font-weight:800;color:var(--tj-ink-soft);" data-i18n="posterThemeLabel">1. 海報配色</div>
+          <h3 style="margin:0 0 10px;font-size:18px;font-weight:900;" data-i18n="posterPanelTitle">🎨 共同客製小組紀念海報（即時同步！）</h3>
+          <div style="font-size:12.5px;font-weight:800;color:var(--tj-indigo);margin-bottom:6px;" data-i18n="posterJpSchoolLabel">1. 🇯🇵 日本學校名稱（請日方同學填寫校名，即時印在海報上！）</div>
+          <input class="field-input" id="poster-jpschool-input" style="margin-bottom:14px;" placeholder="例：〇〇高等学校 / Japan High School" oninput="syncPosterJpSchool(this.value)" />
+          <div style="font-size:12.5px;font-weight:800;color:var(--tj-ink-soft);" data-i18n="posterThemeLabel">2. 海報配色</div>
           <div class="theme-pills">
-            <button class="theme-pill active" data-theme="lantern" onclick="syncPosterTheme('lantern')" data-i18n="themeLantern">🏮 九份暖紅</button>
+            <button class="theme-pill active" data-theme="lantern" onclick="syncPosterTheme('lantern')" data-i18n="themeLantern">🏮 府城古磚紅</button>
             <button class="theme-pill" data-theme="jade" onclick="syncPosterTheme('jade')" data-i18n="themeJade">🌿 南光翠綠</button>
             <button class="theme-pill" data-theme="sunset" onclick="syncPosterTheme('sunset')" data-i18n="themeSunset">🌅 台南夕陽</button>
           </div>
-          <div style="font-size:12.5px;font-weight:800;color:var(--tj-ink-soft);margin-bottom:6px;" data-i18n="posterMottoLabel">2. 小組宣言／留給彼此的話</div>
-          <input class="field-input" id="poster-motto-input" style="margin-bottom:14px;" value="See you in Tainan & Japan! 友情最高！" onchange="syncPosterMotto(this.value)" />
-          <div style="font-size:12.5px;font-weight:800;color:var(--tj-ink-soft);margin-bottom:6px;" data-i18n="posterVibesLabel">3. 共同興趣標籤（任何組員點選都會同步！）</div>
+          <div style="font-size:12.5px;font-weight:800;color:var(--tj-ink-soft);margin-bottom:6px;" data-i18n="posterMottoLabel">3. 小組宣言／留給彼此的話</div>
+          <input class="field-input" id="poster-motto-input" style="margin-bottom:14px;" value="See you in Tainan & Japan! 友情最高！" oninput="syncPosterMotto(this.value)" />
+          <div style="font-size:12.5px;font-weight:800;color:var(--tj-ink-soft);margin-bottom:6px;" data-i18n="posterVibesLabel">4. 共同興趣標籤（任何組員點選都會同步！）</div>
           <div class="vibe-tags" id="vibe-tags-poster" style="margin-bottom:14px;"></div>
           <div class="funfact-box" data-i18n="posterSaveTip">
             🎉 雙邊都能各自下載保存！台灣同學跟日本同學只要點「下載小組紀念海報」，就能把這張包含大家自己輸入的名字、默契等級與共同回憶的海報永久留念！
@@ -1201,7 +1203,7 @@
         memory: { seed: 42, flipped: [], matched: {}, turn: "jp", moves: 0, lastMatch: null },
         campus: { huntMode: true, clueIdx: 0, solved: {}, lastTry: null },
         taiwan: { votes: {}, revealed: false },
-        poster: { theme: "lantern", motto: "See you in Tainan & Japan! 友情最高！", vibes: { "🧋 珍奶同好": true, "✈️ 想去彼此國家玩": true } },
+        poster: { theme: "lantern", jpSchool: "", motto: "See you in Tainan & Japan! 友情最高！", vibes: { "🧋 珍奶同好": true, "✈️ 想去彼此國家玩": true } },
         reaction: null
       };
     }
@@ -2620,7 +2622,19 @@
       sunset: { bg1: "#fff6ec", bg2: "#f9dfcc", accent: "#c7593d", accent2: "#2e537d", dark: "#2b211f", card: "#ffffff", badgeBg: "#33425c", badgeText: "#ffd685" }
     };
     function syncPosterTheme(th) { playTone("tick"); syncWrite("poster/theme", th); }
-    function syncPosterMotto(v) { syncWrite("poster/motto", v); }
+    let _jpSchoolTimer = null, _mottoTimer = null;
+    function syncPosterJpSchool(v) {
+      room.poster.jpSchool = v;
+      renderPosterCanvas();
+      clearTimeout(_jpSchoolTimer);
+      _jpSchoolTimer = setTimeout(() => syncWrite("poster/jpSchool", v), 260);
+    }
+    function syncPosterMotto(v) {
+      room.poster.motto = v;
+      renderPosterCanvas();
+      clearTimeout(_mottoTimer);
+      _mottoTimer = setTimeout(() => syncWrite("poster/motto", v), 260);
+    }
     function togglePosterVibe(v) {
       playTone("tick");
       const cur = !!room.poster.vibes?.[v];
@@ -2635,6 +2649,8 @@
 
     function renderPosterUI() {
       document.querySelectorAll(".theme-pill").forEach(b => b.classList.toggle("active", b.dataset.theme === (room.poster.theme || "lantern")));
+      const jpInp = document.getElementById("poster-jpschool-input");
+      if (jpInp && document.activeElement !== jpInp) jpInp.value = room.poster.jpSchool || "";
       const inp = document.getElementById("poster-motto-input");
       if (inp && document.activeElement !== inp) inp.value = room.poster.motto || "See you in Tainan & Japan! 友情最高！";
       const vibesMap = room.poster.vibes || {};
@@ -2647,6 +2663,8 @@
       const ctx = canvas.getContext("2d"), W = 1200, H = 800;
       const th = POSTER_THEMES[room.poster.theme || "lantern"] || POSTER_THEMES.lantern;
       const syn = computeSynergy(), topSpot = getTopTaiwanSpot();
+      const customJpSchool = (room.poster.jpSchool || "").trim();
+      const jpSchoolDisplay = customJpSchool || t("日本夥伴校", "日本パートナー校", "Japan Partner School");
 
       const bg = ctx.createLinearGradient(0, 0, W, H); bg.addColorStop(0, th.bg1); bg.addColorStop(1, th.bg2);
       ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
@@ -2658,10 +2676,10 @@
       ctx.textAlign = "right"; ctx.fillStyle = th.dark + "99"; ctx.font = '700 16px "PingFang TC", sans-serif';
       ctx.fillText(`TAIWAN × JAPAN LIVE EXCHANGE · ${new Date().toISOString().slice(0, 10)}`, W - 68, 82);
 
-      ctx.textAlign = "left"; ctx.fillStyle = th.dark; ctx.font = '900 42px "PingFang TC", sans-serif';
-      ctx.fillText(t("臺南市私立南光高中 × 日本夥伴校", "台湾・南光高校 × 日本パートナー校", "Nankuang High School × Japan"), 64, 150, 770);
-      ctx.fillStyle = th.accent2; ctx.font = '700 20px "PingFang TC", sans-serif';
-      ctx.fillText("Nankuang High School × Japan Partner · Official Keepsake", 64, 188, 770);
+      ctx.textAlign = "left"; ctx.fillStyle = th.dark; ctx.font = '900 40px "PingFang TC", sans-serif';
+      ctx.fillText(`${t("臺南市私立南光高中", "台湾・南光高校", "Nankuang High School")} × ${jpSchoolDisplay}`, 64, 150, 770);
+      ctx.fillStyle = th.accent2; ctx.font = '700 19.5px "PingFang TC", sans-serif';
+      ctx.fillText(`Nankuang High School × ${customJpSchool || "Japan Partner School"} · Official Keepsake`, 64, 188, 770);
 
       ctx.fillStyle = th.badgeBg; ctx.beginPath(); ctx.roundRect(W - 335, 118, 270, 110, 20); ctx.fill();
       ctx.fillStyle = th.badgeText; ctx.textAlign = "center"; ctx.font = '900 44px "PingFang TC", sans-serif'; ctx.fillText(syn.rank, W - 200, 160);
@@ -2673,8 +2691,8 @@
       const jps = members.filter(m => m.side === "jp").map(m => `${m.avatar} ${m.name}`);
       const drawCard = (x, y, w, h, title, sub, list, col) => {
         ctx.fillStyle = th.card; ctx.beginPath(); ctx.roundRect(x, y, w, h, 18); ctx.fill(); ctx.strokeStyle = col; ctx.lineWidth = 2.5; ctx.stroke();
-        ctx.fillStyle = col; ctx.textAlign = "left"; ctx.font = '800 18px "PingFang TC", sans-serif'; ctx.fillText(title, x + 22, y + 32);
-        ctx.fillStyle = "#76818c"; ctx.font = '600 13.5px "PingFang TC", sans-serif'; ctx.fillText(sub, x + 22, y + 54);
+        ctx.fillStyle = col; ctx.textAlign = "left"; ctx.font = '800 18px "PingFang TC", sans-serif'; ctx.fillText(title, x + 22, y + 32, w - 44);
+        ctx.fillStyle = "#76818c"; ctx.font = '600 13.5px "PingFang TC", sans-serif'; ctx.fillText(sub, x + 22, y + 54, w - 44);
         ctx.font = '800 18px "PingFang TC", sans-serif';
         let px = x + 22, py = y + 92;
         (list.length ? list : [t("等待組員加入", "メンバー待機中", "Waiting for teammates")]).forEach(nm => {
@@ -2687,7 +2705,12 @@
         });
       };
       drawCard(64, 244, 520, 152, t("🇹🇼 台灣南光高中組員", "🇹🇼 台湾・南光高校メンバー", "🇹🇼 Nankuang Teammates"), "Nankuang High School, Tainan", tws, th.accent);
-      drawCard(616, 244, 520, 152, t("🇯🇵 日本夥伴校組員", "🇯🇵 日本パートナー校メンバー", "🇯🇵 Japan Teammates"), "Japan Exchange Teammates", jps, th.accent2);
+      drawCard(
+        616, 244, 520, 152,
+        customJpSchool ? `🇯🇵 ${customJpSchool}` : t("🇯🇵 日本夥伴校組員", "🇯🇵 日本パートナー校メンバー", "🇯🇵 Japan Teammates"),
+        customJpSchool ? t("日本夥伴校組員 · Japan Teammates", "日本メンバー · Japan Teammates", "Japan Exchange Teammates") : "Japan Exchange Teammates",
+        jps, th.accent2
+      );
 
       ctx.fillStyle = th.card; ctx.beginPath(); ctx.roundRect(64, 416, 650, 158, 18); ctx.fill(); ctx.strokeStyle = "#dfd4c3"; ctx.lineWidth = 1.5; ctx.stroke();
       ctx.fillStyle = th.accent2; ctx.font = '800 18px "PingFang TC", sans-serif'; ctx.fillText(t("✨ 共同興趣標籤 · Shared Interests", "✨ 共通の趣味・キーワード · Shared Interests", "✨ Shared Interests"), 88, 448);
@@ -2917,12 +2940,17 @@
       btnDownloadPoster: { "zh-jp": "📥 下載小組紀念海報 (PNG)", jp: "📥 記念ポスターを保存 (PNG)", en: "📥 Download Keepsake Poster (PNG)" },
       btnBackLobby: { "zh-jp": "👥 回報到頁", jp: "👥 参加ページへ", en: "👥 Back to Lobby" },
       posterPanelTitle: { "zh-jp": "🎨 共同客製小組紀念海報（即時同步！）", jp: "🎨 みんなで記念ポスターをカスタマイズ！", en: "🎨 Customize Group Poster (Live Sync!)" },
-      posterThemeLabel: { "zh-jp": "1. 海報配色", jp: "1. ポスターカラー", en: "1. Poster Theme" },
+      posterJpSchoolLabel: {
+        "zh-jp": "1. 🇯🇵 日本學校名稱（請日方同學填寫校名，即時印在海報上！）",
+        jp: "1. 🇯🇵 あなたの学校名を入力してね（ポスターにそのまま印字されます！）",
+        en: "1. 🇯🇵 Japan Partner School Name (Printed live on your poster!)"
+      },
+      posterThemeLabel: { "zh-jp": "2. 海報配色", jp: "2. ポスターカラー", en: "2. Poster Theme" },
       themeLantern: { "zh-jp": "🏮 府城古磚紅", jp: "🏮 台南レンガ赤", en: "🏮 Tainan Brick Red" },
       themeJade: { "zh-jp": "🌿 南光翠綠", jp: "🌿 南光グリーン", en: "🌿 Nankuang Jade" },
       themeSunset: { "zh-jp": "🌅 台南夕陽", jp: "🌅 台南サンセット", en: "🌅 Tainan Sunset" },
-      posterMottoLabel: { "zh-jp": "2. 小組宣言／留給彼此的話", jp: "2. グループメッセージ（お互いへの一言）", en: "2. Group Message / Motto" },
-      posterVibesLabel: { "zh-jp": "3. 共同興趣標籤（任何組員點選都會同步！）", jp: "3. 共通の趣味タグ（タップで全員に同期！）", en: "3. Shared Interest Tags (Synced Live!)" },
+      posterMottoLabel: { "zh-jp": "3. 小組宣言／留給彼此的話", jp: "3. グループメッセージ（お互いへの一言）", en: "3. Group Message / Motto" },
+      posterVibesLabel: { "zh-jp": "4. 共同興趣標籤（任何組員點選都會同步！）", jp: "4. 共通の趣味タグ（タップで全員に同期！）", en: "4. Shared Interest Tags (Synced Live!)" },
       posterSaveTip: {
         "zh-jp": "🎉 雙邊都能各自下載保存！台灣同學跟日本同學只要點「下載小組紀念海報」，就能把這張包含大家自己輸入的名字、默契等級與共同回憶的海報永久留念！",
         jp: "🎉 台湾も日本もそれぞれ保存OK！「記念ポスターを保存」を押すと、全員の名前・相性ランク・思い出が詰まったPNG画像をダウンロードできます！",
