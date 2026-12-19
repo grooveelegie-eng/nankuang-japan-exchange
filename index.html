@@ -431,6 +431,97 @@
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+    /* =====================================================================
+       STEP-BY-STEP VISUAL GUIDE SYSTEM (BOLD RING + NUMBERED BADGES)
+       ===================================================================== */
+    .next-step-bar {
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      margin: -6px 0 16px; padding: 10px 16px; border-radius: 14px;
+      background: linear-gradient(135deg, #fff5eb 0%, #fffdf8 100%);
+      border: 2.5px solid #e04826; box-shadow: 0 4px 14px rgba(224, 72, 38, 0.14);
+      font-size: 14px; font-weight: 800; color: var(--tj-ink);
+    }
+    .next-step-pill {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      padding: 3px 11px; border-radius: 99px;
+      background: #e04826; color: #fff; font-size: 12.5px; font-weight: 900;
+      letter-spacing: 0.03em; white-space: nowrap; flex-shrink: 0;
+    }
+    .step-zone {
+      position: relative; border-radius: 16px; padding: 10px 12px; margin: 0 -12px 10px;
+      border: 2px solid transparent; transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .step-zone.guide-now {
+      border: 3px solid #e04826 !important;
+      background: #fff9f2;
+      box-shadow: 0 0 0 5px rgba(224, 72, 38, 0.16);
+      animation: guideRingPulse 2s ease-in-out infinite;
+    }
+    .step-zone.guide-done {
+      border: 1.5px solid #c3e2d7;
+      background: rgba(242, 250, 247, 0.55);
+    }
+    .step-heading {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      font-size: 13px; font-weight: 800; color: var(--tj-ink-soft); margin-bottom: 7px;
+    }
+    .step-num-dot {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0;
+      background: var(--tj-indigo); color: #fff; font-size: 13px; font-weight: 900;
+    }
+    .step-zone.guide-now .step-num-dot { background: #e04826; box-shadow: 0 0 0 3px rgba(224, 72, 38, 0.22); }
+    .step-zone.guide-done .step-num-dot { background: var(--tj-jade); }
+    .step-now-tag {
+      display: none; align-items: center; gap: 3px;
+      padding: 2px 9px; border-radius: 99px;
+      background: #e04826; color: #fff; font-size: 11.5px; font-weight: 900;
+      margin-left: auto;
+    }
+    .step-zone.guide-now .step-now-tag { display: inline-flex; }
+    .btn-guide-now {
+      position: relative !important; overflow: visible !important;
+      outline: 3.5px solid #e04826 !important; outline-offset: 2px !important;
+      box-shadow: 0 0 0 7px rgba(224, 72, 38, 0.22) !important;
+      animation: guideBtnPulse 1.8s ease-in-out infinite;
+    }
+    .btn-guide-now[data-step]::before {
+      content: attr(data-step);
+      position: absolute; top: -11px; left: -11px; z-index: 8;
+      min-width: 24px; height: 24px; padding: 0 5px; border-radius: 99px;
+      background: #e04826; color: #fff; border: 2px solid #fff;
+      font-size: 12px; font-weight: 900; line-height: 20px; text-align: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.26);
+    }
+    .area-guide-now {
+      position: relative;
+      border-radius: 16px;
+      outline: 3.5px solid #e04826 !important;
+      outline-offset: 4px;
+      box-shadow: 0 0 0 8px rgba(224, 72, 38, 0.14);
+    }
+    .area-step-tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      margin-bottom: 8px; padding: 4px 12px; border-radius: 99px;
+      background: #e04826; color: #fff; font-size: 12.5px; font-weight: 900;
+      box-shadow: 0 2px 8px rgba(224, 72, 38, 0.25);
+    }
+    .teacher-tools-bar {
+      margin-top: 14px; padding-top: 10px; border-top: 1px dashed var(--tj-border-strong);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      opacity: 0.78;
+    }
+    .teacher-tools-bar:hover { opacity: 1; }
+    .teacher-tools-label { font-size: 11.5px; font-weight: 700; color: var(--tj-ink-muted); }
+    @keyframes guideRingPulse {
+      0%, 100% { box-shadow: 0 0 0 4px rgba(224, 72, 38, 0.14); }
+      50% { box-shadow: 0 0 0 8px rgba(224, 72, 38, 0.24); }
+    }
+    @keyframes guideBtnPulse {
+      0%, 100% { box-shadow: 0 0 0 5px rgba(224, 72, 38, 0.20); }
+      50% { box-shadow: 0 0 0 10px rgba(224, 72, 38, 0.34); }
+    }
+
     @media (max-width: 980px) {
       .lobby-grid, .campus-layout, .taiwan-layout, .poster-layout { grid-template-columns: 1fr; }
       .tw-map-card { position: static; }
@@ -492,6 +583,12 @@
       </div>
     </div>
 
+    <!-- DYNAMIC NEXT-STEP GUIDANCE RIBBON -->
+    <div class="next-step-bar" id="next-step-bar">
+      <span class="next-step-pill" id="next-step-pill">👉 STEP 1</span>
+      <span id="next-step-text">請依粗框數字 1 → 2 → 3 → 4 完成報到！</span>
+    </div>
+
     <!-- =================================================================
          STAGE 1: SELF-SERVICE MULTIPLAYER LOBBY (Each student enters own name!)
          ================================================================= -->
@@ -499,27 +596,49 @@
       <div class="lobby-grid">
         <div class="card">
           <h2 style="margin:0 0 6px;font-size:21px;font-weight:900;" id="lobby-title">① 選擇組別＆輸入「你自己」的暱稱</h2>
-          <p style="margin:0 0 14px;font-size:13.5px;color:var(--tj-ink-soft);" id="lobby-sub"></p>
+          <p style="margin:0 0 12px;font-size:13.5px;color:var(--tj-ink-soft);" id="lobby-sub"></p>
 
-          <div style="font-size:12.5px;font-weight:800;color:var(--tj-ink-soft);" data-i18n="lobbyStep1">1. 你是哪一方的同學？（選日本會自動切換日本語介面！） / どちらの学校？</div>
-          <div class="side-toggle">
-            <button class="side-btn tw active" id="side-btn-tw" onclick="selectMySide('tw')">🇹🇼 台灣南光高中同學<div style="font-size:11.5px;font-weight:600;opacity:0.8;">Nankuang High School</div></button>
-            <button class="side-btn jp" id="side-btn-jp" onclick="selectMySide('jp')">🇯🇵 日本のパートナー生徒<div style="font-size:11.5px;font-weight:600;opacity:0.8;">Japan Partner School (日本語へ自動切替)</div></button>
+          <div class="step-zone" id="lobby-step-1">
+            <div class="step-heading">
+              <span class="step-num-dot" id="lobby-dot-1">1</span>
+              <span data-i18n="lobbyStep1">你是哪一方的同學？（選日本會自動切換日本語介面！）</span>
+              <span class="step-now-tag" data-i18n="stepNowTag">👉 先點這裡</span>
+            </div>
+            <div class="side-toggle" style="margin:0;">
+              <button class="side-btn tw active" id="side-btn-tw" onclick="selectMySide('tw')">🇹🇼 台灣南光高中同學<div style="font-size:11.5px;font-weight:600;opacity:0.8;">Nankuang High School</div></button>
+              <button class="side-btn jp" id="side-btn-jp" onclick="selectMySide('jp')">🇯🇵 日本のパートナー生徒<div style="font-size:11.5px;font-weight:600;opacity:0.8;">Japan Partner School (日本語へ自動切替)</div></button>
+            </div>
           </div>
 
-          <div style="font-size:12.5px;font-weight:800;color:var(--tj-ink-soft);" data-i18n="lobbyStep2">2. 選擇你們的 Zoom 分組房間（第 1～9 組）</div>
-          <div class="group-num-grid" id="group-num-grid"></div>
-
-          <div style="font-size:12.5px;font-weight:800;color:var(--tj-ink-soft);" data-i18n="lobbyStep3">3. 選頭像＋輸入你自己的暱稱（支援中文／假名／英文）</div>
-          <div class="avatar-row" id="avatar-row"></div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
-            <input class="field-input" style="flex:1;min-width:190px;" id="my-name-input" placeholder="輸入你的暱稱 / ニックネーム / Nickname" />
-            <button class="btn btn-primary" onclick="joinCurrentRoom()" data-i18n="btnJoin">🚀 加入小組房間！</button>
+          <div class="step-zone" id="lobby-step-2">
+            <div class="step-heading">
+              <span class="step-num-dot" id="lobby-dot-2">2</span>
+              <span data-i18n="lobbyStep2">選擇你們的 Zoom 分組房間（第 1～9 組）</span>
+              <span class="step-now-tag" data-i18n="stepNowTag">👉 點這裡</span>
+            </div>
+            <div class="group-num-grid" id="group-num-grid" style="margin:0;"></div>
           </div>
 
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--tj-border);">
-            <button class="btn btn-soft btn-sm" onclick="addSimulatedTeammates()" data-i18n="btnSim">🤖 加入模擬日本隊友（單機試玩用）</button>
-            <button class="btn btn-outline btn-sm" onclick="openSyncModal()" data-i18n="btnSyncCfg">☁️ 設定 Firebase 跨國連線</button>
+          <div class="step-zone guide-now" id="lobby-step-3">
+            <div class="step-heading">
+              <span class="step-num-dot" id="lobby-dot-3">3</span>
+              <span data-i18n="lobbyStep3">選頭像＋輸入暱稱，再按「🚀 加入小組房間！」</span>
+              <span class="step-now-tag" data-i18n="stepNowFill">👉 填名字並按加入</span>
+            </div>
+            <div class="avatar-row" id="avatar-row" style="margin:4px 0 10px;"></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <input class="field-input" style="flex:1;min-width:190px;" id="my-name-input" placeholder="輸入你的暱稱 / ニックネーム / Nickname" oninput="updateStepGuides()" />
+              <button class="btn btn-primary" id="btn-join-room" data-step="3" onclick="joinCurrentRoom()" data-i18n="btnJoin">🚀 加入小組房間！</button>
+            </div>
+          </div>
+
+          <div class="teacher-tools-bar">
+            <span class="teacher-tools-label" data-i18n="teacherToolsLabel">🛠️ 老師／測試工具（學生免按）：</span>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="btn btn-soft btn-sm" style="font-size:12px;padding:4px 10px;" onclick="addSimulatedTeammates()" data-i18n="btnSim">🤖 模擬隊友</button>
+              <button class="btn btn-outline btn-sm" style="font-size:12px;padding:4px 10px;" onclick="openSyncModal()" data-i18n="btnSyncCfg">☁️ Firebase 設定</button>
+              <button class="btn btn-outline btn-sm" id="btn-reset-room" style="font-size:12px;padding:4px 10px;" onclick="openResetModal()" data-i18n="btnResetRoom">🔄 重置本組</button>
+            </div>
           </div>
         </div>
 
@@ -529,7 +648,6 @@
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
               <button class="btn btn-soft btn-sm" onclick="copyRoomLink()" data-i18n="btnCopyLink">🔗 複製此組連結</button>
               <button class="btn btn-outline btn-sm" id="btn-leave-room" style="display:none;color:var(--tj-vermilion);border-color:#f0c6be;" onclick="leaveCurrentRoom()" data-i18n="btnLeaveRoom">🚪 退出此組</button>
-              <button class="btn btn-outline btn-sm" id="btn-reset-room" onclick="openResetModal()" data-i18n="btnResetRoom">🔄 重置本組</button>
             </div>
           </div>
           <div class="live-room-box">
@@ -545,7 +663,14 @@
               </div>
             </div>
           </div>
-          <button class="btn btn-jade btn-lg" style="width:100%;" onclick="syncNavigateTo('games')" data-i18n="btnGoGames">🎮 全組一起進入第 2 關：同步共玩遊戲 →</button>
+          <div class="step-zone" id="lobby-step-4" style="margin-top:6px;">
+            <div class="step-heading">
+              <span class="step-num-dot" id="lobby-dot-4">4</span>
+              <span data-i18n="lobbyStep4">兩邊組員都出現在上面名單後，點下方開始闖關！</span>
+              <span class="step-now-tag" data-i18n="stepNowStart">👉 點這裡開始</span>
+            </div>
+            <button class="btn btn-jade btn-lg" id="btn-go-games" data-step="4" style="width:100%;" onclick="syncNavigateTo('games')" data-i18n="btnGoGames">🎮 全組一起進入第 2 關：同步共玩遊戲 →</button>
+          </div>
           <div style="font-size:12px;color:var(--tj-ink-muted);text-align:center;margin-top:8px;" data-i18n="lobbyEmojiTip">
             💡 小提醒：下方右下角隨時可以按 👏 😂 🔥 🫶 送即時表情給全組看！
           </div>
@@ -564,7 +689,7 @@
           <button class="subtab-btn" data-game="relay" onclick="syncGameTab('relay')" data-i18n="subRelay">🎤 雙向發音接力</button>
           <button class="subtab-btn" data-game="memory" onclick="syncGameTab('memory')" data-i18n="subMem">🧋 同步翻牌配對</button>
         </div>
-        <button class="btn btn-jade btn-sm" onclick="syncNavigateTo('campus')" data-i18n="btnGoCampus">前往第 3 關：3D 校園尋寶 →</button>
+        <button class="btn btn-jade btn-sm" id="btn-go-campus" data-step="→" onclick="syncNavigateTo('campus')" data-i18n="btnGoCampus">前往第 3 關：3D 校園尋寶 →</button>
       </div>
 
       <!-- GAME A: SYNCED KANJI FALSE FRIENDS (Everyone votes blindly -> Reveal together!) -->
@@ -576,8 +701,8 @@
               <span class="hud-pill" id="ff-voted-pill">已作答：0 人</span>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button class="btn btn-indigo btn-sm" id="ff-reveal-btn" onclick="ffToggleReveal()">👀 全組開獎揭曉！</button>
-              <button class="btn btn-primary btn-sm" onclick="ffNextQuestion()" data-i18n="btnNextQ">下一題 →</button>
+              <button class="btn btn-indigo btn-sm" id="ff-reveal-btn" data-step="2" onclick="ffToggleReveal()">👀 全組開獎揭曉！</button>
+              <button class="btn btn-primary btn-sm" id="ff-next-btn" data-step="3" onclick="ffNextQuestion()" data-i18n="btnNextQ">下一題 →</button>
             </div>
           </div>
           <div class="ff-hero">
@@ -588,6 +713,7 @@
               <button class="btn btn-soft btn-sm" onclick="speakFF('ja')" data-i18n="btnSpeakJa">🔊 日本語発音</button>
             </div>
           </div>
+          <div id="ff-step-tag"></div>
           <div class="choice-grid" id="ff-choices"></div>
           <div id="ff-reveal-box"></div>
         </div>
@@ -602,14 +728,15 @@
               <span class="hud-pill" id="tot-voted-pill">已盲選：0 人</span>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button class="btn btn-indigo btn-sm" id="tot-reveal-btn" onclick="totToggleReveal()">✨ 一起翻牌看默契！</button>
-              <button class="btn btn-primary btn-sm" onclick="totNext()" data-i18n="btnNextTopic">下一題話題 →</button>
+              <button class="btn btn-indigo btn-sm" id="tot-reveal-btn" data-step="2" onclick="totToggleReveal()">✨ 一起翻牌看默契！</button>
+              <button class="btn btn-primary btn-sm" id="tot-next-btn" data-step="3" onclick="totNext()" data-i18n="btnNextTopic">下一題話題 →</button>
             </div>
           </div>
           <div style="text-align:center;margin-bottom:16px;">
             <h3 style="margin:0 0 4px;font-size:clamp(20px,3vw,26px);" id="tot-q-title"></h3>
             <div style="font-size:13px;color:var(--tj-ink-muted);" id="tot-q-sub" data-i18n="totSub">每個人在自己螢幕偷偷點選一個，全員選完點「一起翻牌」看全組默契度！</div>
           </div>
+          <div id="tot-step-tag"></div>
           <div class="tot-grid" id="tot-grid"></div>
           <div id="tot-result-box"></div>
         </div>
@@ -622,7 +749,7 @@
             <span class="hud-pill" id="relay-q-pill">第 1 / 6 句</span>
             <div style="display:flex;gap:8px;">
               <button class="btn btn-outline btn-sm" onclick="relayStep(-1)" data-i18n="btnPrevPhrase">← 上一句</button>
-              <button class="btn btn-primary btn-sm" onclick="relayStep(1)" data-i18n="btnNextPhrase">下一句 →</button>
+              <button class="btn btn-primary btn-sm" id="relay-next-btn" data-step="3" onclick="relayStep(1)" data-i18n="btnNextPhrase">下一句 →</button>
             </div>
           </div>
           <div id="relay-body"></div>
@@ -642,6 +769,7 @@
           <div class="funfact-box" style="margin-bottom:14px;background:var(--tj-indigo-soft);border-left-color:var(--tj-indigo);" id="mem-coop-guide" data-i18n="memCoopGuide">
             🤝 台日合作翻牌！每對由「🇹🇼 台灣卡 ＋ 🇯🇵 日本卡」組成，雙方在自己螢幕輪流翻牌，可在 Zoom 喊卡片編號互相提示！
           </div>
+          <div id="mem-step-tag"></div>
           <div class="memory-grid" id="memory-grid"></div>
           <div class="funfact-box" style="margin-top:14px;" id="mem-fact-box">✨ 雙方直接在自己螢幕輪流點卡片翻開，另一端會即時同步翻牌並加小組默契值！</div>
         </div>
@@ -654,7 +782,7 @@
     <section class="page-section" id="section-campus">
       <div class="hunt-banner" id="hunt-banner"></div>
       <div class="campus-layout">
-        <div class="map-card">
+        <div class="map-card" id="campus-map-card">
           <div class="map-toolbar">
             <div style="font-weight:800;font-size:13.5px;" data-i18n="campusTitle">🧊 臺南市私立南光高中 3D 校園（每人都能親手旋轉尋寶！）</div>
             <div style="display:flex;gap:5px;flex-wrap:wrap;">
@@ -691,7 +819,7 @@
         </div>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
           <span class="hud-pill"><span data-i18n="twTopPrefix">🎯 默契配對：</span><strong id="top-voted-label" style="color:var(--tj-vermilion);">等待雙方勾選</strong></span>
-          <button class="btn btn-primary btn-sm" onclick="syncNavigateTo('poster')" data-i18n="btnGoPoster">🏆 前往領取小組紀念海報 →</button>
+          <button class="btn btn-primary btn-sm" id="btn-go-poster" data-step="3" onclick="syncNavigateTo('poster')" data-i18n="btnGoPoster">🏆 前往領取小組紀念海報 →</button>
         </div>
       </div>
       <div class="tainan-match-board" id="tainan-match-board"></div>
@@ -807,7 +935,10 @@
             <span>📍 臺南市精確經緯度投影地圖（WGS84）</span>
           </div>
         </aside>
-        <div class="tw-cards-grid" id="tw-cards-grid"></div>
+        <div>
+          <div id="tw-step-tag"></div>
+          <div class="tw-cards-grid" id="tw-cards-grid"></div>
+        </div>
       </div>
     </section>
 
@@ -819,25 +950,46 @@
         <div class="poster-preview-card">
           <canvas id="poster-canvas" width="1200" height="800"></canvas>
           <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
-            <button class="btn btn-primary btn-lg" onclick="downloadPosterPNG()" data-i18n="btnDownloadPoster">📥 下載小組紀念海報 (PNG)</button>
+            <button class="btn btn-primary btn-lg" id="btn-download-poster" data-step="5" onclick="downloadPosterPNG()" data-i18n="btnDownloadPoster">📥 下載小組紀念海報 (PNG)</button>
             <button class="btn btn-outline" onclick="switchTab('lobby')" data-i18n="btnBackLobby">👥 回報到頁</button>
           </div>
         </div>
         <div class="card">
           <h3 style="margin:0 0 10px;font-size:18px;font-weight:900;" data-i18n="posterPanelTitle">🎨 共同客製小組紀念海報（即時同步！）</h3>
-          <div style="font-size:12.5px;font-weight:800;color:var(--tj-indigo);margin-bottom:6px;" data-i18n="posterJpSchoolLabel">1. 🇯🇵 日本學校名稱（請日方同學填寫校名，即時印在海報上！）</div>
-          <input class="field-input" id="poster-jpschool-input" style="margin-bottom:14px;" placeholder="例：〇〇高等学校 / Japan High School" oninput="syncPosterJpSchool(this.value)" />
-          <div style="font-size:12.5px;font-weight:800;color:var(--tj-ink-soft);" data-i18n="posterThemeLabel">2. 海報配色</div>
-          <div class="theme-pills">
-            <button class="theme-pill active" data-theme="lantern" onclick="syncPosterTheme('lantern')" data-i18n="themeLantern">🏮 府城古磚紅</button>
-            <button class="theme-pill" data-theme="jade" onclick="syncPosterTheme('jade')" data-i18n="themeJade">🌿 南光翠綠</button>
-            <button class="theme-pill" data-theme="sunset" onclick="syncPosterTheme('sunset')" data-i18n="themeSunset">🌅 台南夕陽</button>
+          <div class="step-zone" id="poster-step-1">
+            <div class="step-heading">
+              <span class="step-num-dot" id="poster-dot-1">1</span>
+              <span style="color:var(--tj-indigo);" data-i18n="posterJpSchoolLabel">🇯🇵 日本學校名稱（請日方同學填寫校名，即時印在海報上！）</span>
+              <span class="step-now-tag" data-i18n="stepNowFillSchool">👉 請填校名</span>
+            </div>
+            <input class="field-input" id="poster-jpschool-input" placeholder="例：〇〇高等学校 / Japan High School" oninput="syncPosterJpSchool(this.value)" />
           </div>
-          <div style="font-size:12.5px;font-weight:800;color:var(--tj-ink-soft);margin-bottom:6px;" data-i18n="posterMottoLabel">3. 小組宣言／留給彼此的話</div>
-          <input class="field-input" id="poster-motto-input" style="margin-bottom:14px;" value="See you in Tainan & Japan! 友情最高！" oninput="syncPosterMotto(this.value)" />
-          <div style="font-size:12.5px;font-weight:800;color:var(--tj-ink-soft);margin-bottom:6px;" data-i18n="posterVibesLabel">4. 共同興趣標籤（任何組員點選都會同步！）</div>
-          <div class="vibe-tags" id="vibe-tags-poster" style="margin-bottom:14px;"></div>
-          <div class="funfact-box" data-i18n="posterSaveTip">
+          <div class="step-zone" id="poster-step-2">
+            <div class="step-heading">
+              <span class="step-num-dot" id="poster-dot-2">2</span>
+              <span data-i18n="posterThemeLabel">海報配色</span>
+            </div>
+            <div class="theme-pills" style="margin:0;">
+              <button class="theme-pill active" data-theme="lantern" onclick="syncPosterTheme('lantern')" data-i18n="themeLantern">🏮 府城古磚紅</button>
+              <button class="theme-pill" data-theme="jade" onclick="syncPosterTheme('jade')" data-i18n="themeJade">🌿 南光翠綠</button>
+              <button class="theme-pill" data-theme="sunset" onclick="syncPosterTheme('sunset')" data-i18n="themeSunset">🌅 台南夕陽</button>
+            </div>
+          </div>
+          <div class="step-zone" id="poster-step-3">
+            <div class="step-heading">
+              <span class="step-num-dot" id="poster-dot-3">3</span>
+              <span data-i18n="posterMottoLabel">小組宣言／留給彼此的話</span>
+            </div>
+            <input class="field-input" id="poster-motto-input" value="See you in Tainan & Japan! 友情最高！" oninput="syncPosterMotto(this.value)" />
+          </div>
+          <div class="step-zone" id="poster-step-4">
+            <div class="step-heading">
+              <span class="step-num-dot" id="poster-dot-4">4</span>
+              <span data-i18n="posterVibesLabel">共同興趣標籤（任何組員點選都會同步！）</span>
+            </div>
+            <div class="vibe-tags" id="vibe-tags-poster"></div>
+          </div>
+          <div class="funfact-box" style="margin-top:8px;" data-i18n="posterSaveTip">
             🎉 雙邊都能各自下載保存！台灣同學跟日本同學只要點「下載小組紀念海報」，就能把這張包含大家自己輸入的名字、默契等級與共同回憶的海報永久留念！
           </div>
         </div>
@@ -1211,11 +1363,14 @@
     let room = createDefaultRoom();
     let sseSource = null;
     let bcChannel = null;
+    let pollTimer = null;
+    let lastWriteTs = 0;
+    let lastRoomSnapshot = "";
 
     function getRoomKey() { return `nk_room_g${localState.groupNum}`; }
 
     function mergeRoomPatch(incoming) {
-      if (!incoming || typeof incoming !== "object") return;
+      if (!incoming || typeof incoming !== "object" || incoming.error) return;
       const base = createDefaultRoom();
       room = {
         ...base,
@@ -1250,27 +1405,81 @@
       else cur[parts[parts.length - 1]] = val;
     }
 
+    async function fetchLatestRoom(forceRender = false) {
+      if (!localState.firebaseUrl) return true;
+      const reqGroup = localState.groupNum;
+      const reqStarted = Date.now();
+      try {
+        const url = `${localState.firebaseUrl}/rooms/g${reqGroup}.json`;
+        const r = await fetch(url, { cache: "no-store" });
+        if (!r.ok) {
+          localState.syncMode = "error";
+          updateSyncPillText();
+          return false;
+        }
+        const d = await r.json();
+        if (d && typeof d === "object" && d.error) {
+          localState.syncMode = "error";
+          updateSyncPillText();
+          return false;
+        }
+        if (reqGroup !== localState.groupNum) return true;
+        // Skip overwriting if a local write happened while this GET was in flight
+        if (!forceRender && lastWriteTs > reqStarted) return true;
+        localState.syncMode = "firebase";
+        const snap = JSON.stringify(d || null);
+        if (forceRender || snap !== lastRoomSnapshot) {
+          lastRoomSnapshot = snap;
+          mergeRoomPatch(d || createDefaultRoom());
+        } else {
+          updateSyncPillText();
+        }
+        return true;
+      } catch (e) {
+        localState.syncMode = "error";
+        updateSyncPillText();
+        return false;
+      }
+    }
+
     async function syncWrite(subPath, value) {
       // Optimistic local update first for zero perceived lag!
+      lastWriteTs = Date.now();
       setByPath(room, subPath, value);
       renderAll();
 
       if (localState.firebaseUrl) {
         try {
           const url = `${localState.firebaseUrl}/rooms/g${localState.groupNum}/${subPath}.json`;
-          await fetch(url, {
+          const res = await fetch(url, {
             method: value === null ? "DELETE" : "PUT",
             headers: { "Content-Type": "application/json" },
             body: value === null ? undefined : JSON.stringify(value)
           });
+          if (!res.ok) {
+            localState.syncMode = "error";
+            updateSyncPillText();
+            showToast(t(`⚠️ 雲端寫入被拒絕 (HTTP ${res.status})，請確認 Firebase Rules 已發布！`, `⚠️ クラウド保存エラー (HTTP ${res.status})`, `⚠️ Cloud write rejected (HTTP ${res.status})`));
+            return false;
+          }
+          lastWriteTs = Date.now();
+          if (localState.syncMode !== "firebase") {
+            localState.syncMode = "firebase";
+            updateSyncPillText();
+          }
+          return true;
         } catch (e) {
+          localState.syncMode = "error";
+          updateSyncPillText();
           showToast(t("⚠️ 雲端同步暫時失敗，已保留本機狀態", "⚠️ クラウド同期エラー（ローカルに保存）", "⚠️ Cloud sync failed; saved locally"));
+          return false;
         }
       } else {
         safeLocalSet(getRoomKey(), JSON.stringify(room));
         try {
           bcChannel?.postMessage({ key: getRoomKey(), room });
         } catch (e) {}
+        return true;
       }
     }
 
@@ -1297,31 +1506,42 @@
     function connectRoom() {
       if (sseSource) { try { sseSource.close(); } catch (e) {} sseSource = null; }
       if (bcChannel) { try { bcChannel.close(); } catch (e) {} bcChannel = null; }
+      if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+      lastRoomSnapshot = "";
 
       if (localState.firebaseUrl) {
         localState.syncMode = "firebase";
         updateSyncPillText();
         const url = `${localState.firebaseUrl}/rooms/g${localState.groupNum}.json`;
-        // Initial fetch + SSE live stream
-        fetch(url).then(r => r.json()).then(d => mergeRoomPatch(d || createDefaultRoom())).catch(() => {
-          localState.syncMode = "error";
-          updateSyncPillText();
-        });
+        // Initial fetch + SSE live stream + 2.5s resilient backup poll (handles school firewall / Safari SSE drops!)
+        fetchLatestRoom(true);
         try {
           sseSource = new EventSource(url);
           sseSource.addEventListener("put", (e) => {
             const msg = JSON.parse(e.data);
-            if (msg.path === "/") mergeRoomPatch(msg.data || createDefaultRoom());
-            else { setByPath(room, msg.path, msg.data); mergeRoomPatch(room); }
+            if (msg.path === "/") {
+              lastRoomSnapshot = JSON.stringify(msg.data || null);
+              mergeRoomPatch(msg.data || createDefaultRoom());
+            } else {
+              setByPath(room, msg.path, msg.data);
+              lastRoomSnapshot = JSON.stringify(room);
+              mergeRoomPatch(room);
+            }
           });
           sseSource.addEventListener("patch", (e) => {
             const msg = JSON.parse(e.data);
             if (msg.data && typeof msg.data === "object") {
               Object.entries(msg.data).forEach(([k, v]) => setByPath(room, (msg.path === "/" ? "" : msg.path + "/") + k, v));
+              lastRoomSnapshot = JSON.stringify(room);
               mergeRoomPatch(room);
             }
           });
         } catch (e) {}
+        pollTimer = setInterval(() => {
+          if (document.visibilityState !== "hidden" && Date.now() - lastWriteTs > 900) {
+            fetchLatestRoom(false);
+          }
+        }, 2500);
       } else {
         let parsed = null;
         try {
@@ -1457,7 +1677,12 @@
       document.getElementById("side-btn-jp").classList.toggle("active", side === "jp");
       if (side === "jp" && localState.lang === "zh-jp") setPersonalLang("jp");
       if (side === "tw" && localState.lang === "jp") setPersonalLang("zh-jp");
+      if (room.members?.[MY_UID]) syncWrite(`members/${MY_UID}/side`, side);
+      if (room.taiwan.votes?.[MY_UID] && typeof room.taiwan.votes[MY_UID] === "object") {
+        syncWrite(`taiwan/votes/${MY_UID}/_side`, side);
+      }
       playTone("tick");
+      updateStepGuides();
     }
 
     async function removeMeFromGroup(groupNum) {
@@ -1832,9 +2057,9 @@
             <span style="font-size:clamp(19px,3vw,26px);font-weight:900;color:var(--tj-indigo);">${c.guideMain}</span>
             <span style="font-size:12.5px;color:var(--tj-ink-muted);">${c.guideSub}</span>
           </div>
-          <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
-            <button class="btn btn-outline" onclick="speakText('${c.speak}', '${c.lang}', 0.9)">${t("🔊 聽標準發音", "🔊 お手本を聴く", "🔊 Listen")}</button>
-            <button class="btn ${passed ? "btn-soft" : "btn-jade"}" onclick="passRelay(${idx})">${passed ? t("✓ 已過關！全組默契 UP", "✓ クリア！チーム相性UP", "✓ Passed! Synergy UP") : t("👏 發音超棒！按讚過關 (+默契)", "👏 ナイス発音！クリアにする (+相性)", "👏 Great Job! Pass (+Synergy)")}</button>
+          <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+            <button class="btn btn-outline" id="relay-listen-btn" data-step="1" onclick="speakText('${c.speak}', '${c.lang}', 0.9)">${t("🔊 1. 聽標準發音", "🔊 1. お手本を聴く", "🔊 1. Listen")}</button>
+            <button class="btn ${passed ? "btn-soft" : "btn-jade"}" id="relay-pass-btn" data-step="2" onclick="passRelay(${idx})">${passed ? t("✓ 已過關！全組默契 UP", "✓ クリア！チーム相性UP", "✓ Passed! Synergy UP") : t("👏 2. 發音超棒！按讚過關 (+默契)", "👏 2. ナイス発音！クリア (+相性)", "👏 2. Great Job! Pass (+Synergy)")}</button>
           </div>
         </div>`;
     }
@@ -2282,7 +2507,7 @@
       else {
         hb.style.display = "flex"; hb.classList.toggle("solved", solvedCount >= HUNT_CLUES.length);
         if (solvedCount >= HUNT_CLUES.length) {
-          hb.innerHTML = `<div><div style="font-weight:900;font-size:16px;color:var(--tj-jade);">${t("🏆 3D 校園「台灣指揮 × 日本尋寶」全破（3/3）！", "🏆 3Dキャンパス協力宝探し完全クリア（3/3）！", "🏆 3D Campus Guide & Seeker Hunt Cleared (3/3)!")}</div><div style="font-size:13px;color:var(--tj-ink-soft);">${t("雙方合作超有默契！現在可以自由參觀各棟實景與樓層，或前往第 4 關！", "息ぴったりの協力プレイでした！自由に校舎を見学したり、第4ステージへ進もう！", "Great teamwork! Explore any building freely or head to Stage 4!")}</div></div><button class="btn btn-primary btn-sm" onclick="syncNavigateTo('taiwan')">${t("前往第 4 關：台南景點投票 →", "第4ステージ：台南スポット投票へ →", "Next: Stage 4 Tainan Vote →")}</button>`;
+          hb.innerHTML = `<div><div style="font-weight:900;font-size:16px;color:var(--tj-jade);">${t("🏆 3D 校園「台灣指揮 × 日本尋寶」全破（3/3）！", "🏆 3Dキャンパス協力宝探し完全クリア（3/3）！", "🏆 3D Campus Guide & Seeker Hunt Cleared (3/3)!")}</div><div style="font-size:13px;color:var(--tj-ink-soft);">${t("雙方合作超有默契！現在可以自由參觀各棟實景與樓層，或前往第 4 關！", "息ぴったりの協力プレイでした！自由に校舎を見学したり、第4ステージへ進もう！", "Great teamwork! Explore any building freely or head to Stage 4!")}</div></div><button class="btn btn-primary btn-sm btn-guide-now" id="campus-go-taiwan-btn" data-step="3" onclick="syncNavigateTo('taiwan')">${t("前往第 4 關：台南景點投票 →", "第4ステージ：台南スポット投票へ →", "Next: Stage 4 Tainan Vote →")}</button>`;
         } else {
           const cl = HUNT_CLUES[room.campus.clueIdx % HUNT_CLUES.length];
           const targetSpot = SITE_CONFIG.campusSpots.find(s => s.id === cl.targetId);
@@ -2375,22 +2600,28 @@
     /* =====================================================================
        STAGE 4: MULTI-SELECT TAINAN CITY VOTE & TW×JP MATCH REVEAL (WGS84!)
        ===================================================================== */
+    const VALID_TAINAN_IDS = new Set(TAIWAN_SPOTS.map(s => s.id));
     function getMemberPicks(uid) {
       const raw = room.taiwan.votes?.[uid];
       if (!raw) return [];
-      if (typeof raw === "string") return [raw];
-      if (typeof raw === "object") return Object.keys(raw).filter(k => !!raw[k]);
+      if (typeof raw === "string") return VALID_TAINAN_IDS.has(raw) ? [raw] : [];
+      if (typeof raw === "object") return Object.keys(raw).filter(k => VALID_TAINAN_IDS.has(k) && !!raw[k]);
       return [];
     }
     function getTainanMatchStats() {
       const counts = {};
       TAIWAN_SPOTS.forEach(s => counts[s.id] = 0);
       const twSet = new Set(), jpSet = new Set();
+      let activeVoters = 0;
       const votesObj = room.taiwan.votes || {};
       Object.keys(votesObj).forEach(uid => {
+        const raw = votesObj[uid];
         const picks = getMemberPicks(uid);
+        if (picks.length === 0) return;
+        activeVoters += 1;
         const member = room.members?.[uid];
-        const side = member?.side || (uid === MY_UID ? localState.mySide : (uid.includes("jp") ? "jp" : "tw"));
+        const storedSide = (raw && typeof raw === "object" && (raw._side === "tw" || raw._side === "jp")) ? raw._side : null;
+        const side = storedSide || member?.side || (uid === MY_UID ? localState.mySide : (uid.includes("jp") ? "jp" : "tw"));
         picks.forEach(sid => {
           if (counts[sid] !== undefined) {
             counts[sid] += 1;
@@ -2401,7 +2632,7 @@
       });
       const mySet = new Set(getMemberPicks(MY_UID));
       const matchedIds = TAIWAN_SPOTS.filter(s => twSet.has(s.id) && jpSet.has(s.id)).map(s => s.id);
-      return { counts, twSet, jpSet, mySet, matchedIds };
+      return { counts, twSet, jpSet, mySet, matchedIds, activeVoters };
     }
     function getTaiwanTally() { return getTainanMatchStats().counts; }
     function getTopTaiwanSpot() {
@@ -2419,27 +2650,41 @@
       localState.selectedTaiwanId = id;
       const curPicks = getMemberPicks(MY_UID);
       const already = curPicks.includes(id);
-      // Normalize legacy string format before toggling key
-      if (typeof room.taiwan.votes?.[MY_UID] === "string") {
-        const legacy = room.taiwan.votes[MY_UID];
-        syncWrite(`taiwan/votes/${MY_UID}`, { [legacy]: true });
-      }
-      syncWrite(`taiwan/votes/${MY_UID}/${id}`, already ? null : true);
+      const nextPicks = already ? curPicks.filter(x => x !== id) : [...curPicks, id];
+      // Write full user vote object atomically with _side so TW vs JP is ALWAYS accurately synced even without Lobby Join!
+      const payload = { _side: localState.mySide };
+      nextPicks.forEach(sid => { payload[sid] = true; });
+      syncWrite(`taiwan/votes/${MY_UID}`, nextPicks.length > 0 ? payload : null);
       // In local single-player demo mode, auto-populate demo JP teammate with 3 popular picks!
       if (!localState.firebaseUrl && room.members?.sim_jp1 && getMemberPicks("sim_jp1").length === 0) {
-        syncWrite("taiwan/votes/sim_jp1", { hatta: true, yujing: true, anping: true });
+        syncWrite("taiwan/votes/sim_jp1", { _side: "jp", hatta: true, yujing: true, anping: true });
       }
       playTone(already ? "tick" : "correct");
-      const newCount = getMemberPicks(MY_UID).length;
+      const newCount = nextPicks.length;
       showToast(already
         ? t(`已取消勾選（目前共選 ${newCount} 個景點）`, `選択解除しました（現在 ${newCount} 件選択中）`, `Removed from picks (${newCount} selected)`)
         : t(`❤️ 已加入複選清單！（目前已選 ${newCount} 個景點）`, `❤️ リストに追加！（現在 ${newCount} 件選択中）`, `❤️ Added to your picks! (${newCount} selected)`));
     }
-    function toggleTaiwanReveal(show) {
-      if (show && !localState.firebaseUrl && room.members?.sim_jp1 && getMemberPicks("sim_jp1").length === 0) {
-        syncWrite("taiwan/votes/sim_jp1", { hatta: true, yujing: true, anping: true });
+    async function manualRefreshTaiwan() {
+      playTone("tick");
+      if (localState.firebaseUrl) {
+        const ok = await fetchLatestRoom(true);
+        showToast(ok
+          ? t("🔄 已從雲端同步最新勾選狀態！", "🔄 最新の選択状態を同期しました！", "🔄 Synced latest picks from cloud!")
+          : t("⚠️ 雲端同步失敗，請檢查網路或 Firebase 規則", "⚠️ 同期に失敗しました", "⚠️ Cloud sync failed"));
+      } else {
+        renderTaiwan();
+        showToast(t("🔄 本機狀態已更新！", "🔄 ローカル状態を更新しました！", "🔄 Local state refreshed!"));
       }
-      syncWrite("taiwan/revealed", !!show);
+    }
+    async function toggleTaiwanReveal(show) {
+      if (show && localState.firebaseUrl) {
+        await fetchLatestRoom(true);
+      }
+      if (show && !localState.firebaseUrl && room.members?.sim_jp1 && getMemberPicks("sim_jp1").length === 0) {
+        syncWrite("taiwan/votes/sim_jp1", { _side: "jp", hatta: true, yujing: true, anping: true });
+      }
+      await syncWrite("taiwan/revealed", !!show);
       if (show) {
         const { matchedIds } = getTainanMatchStats();
         playTone(matchedIds.length > 0 ? "win" : "correct");
@@ -2461,8 +2706,9 @@
       ];
       document.getElementById("tw-region-pills").innerHTML = regs.map(r => `<button class="region-pill ${localState.taiwanRegion === r.id ? "active" : ""}" onclick="localState.taiwanRegion='${r.id}'; renderTaiwan();">${r.n}</button>`).join("");
       const list = localState.taiwanRegion === "all" ? TAIWAN_SPOTS : TAIWAN_SPOTS.filter(s => s.region === localState.taiwanRegion);
-      const { counts, twSet, jpSet, mySet, matchedIds } = getTainanMatchStats();
+      const { counts, twSet, jpSet, mySet, matchedIds, activeVoters } = getTainanMatchStats();
       const revealed = !!room.taiwan.revealed;
+      const sameSideWarn = activeVoters >= 2 && (twSet.size === 0 || jpSet.size === 0);
 
       // Top HUD pill summary
       const topLabel = document.getElementById("top-voted-label");
@@ -2473,6 +2719,15 @@
           topLabel.textContent = t(`🇹🇼選${twSet.size}個 ｜ 🇯🇵選${jpSet.size}個（未揭曉）`, `🇹🇼${twSet.size}件 ｜ 🇯🇵${jpSet.size}件（非公開）`, `🇹🇼${twSet.size} · 🇯🇵${jpSet.size} (Hidden)`);
         }
       }
+
+      const sameSideBanner = sameSideWarn ? `
+        <div style="margin-top:6px;padding:6px 10px;border-radius:10px;background:#fff3cd;border:1px solid #f0c36d;color:#7a4a05;font-size:12px;font-weight:800;">
+          ⚠️ ${t(
+            `偵測到目前有 ${activeVoters} 台裝置勾選，但都選到同一方學校！請其中一台到「① 小組報到」改選 🇯🇵 日本夥伴，就會立刻分邊計算對中！`,
+            `現在 ${activeVoters} 台とも同じ学校側になっています！片方を「① グループ参加」で 🇯🇵 日本側に切り替えてね！`,
+            `Detected ${activeVoters} devices on the same school side! Switch one device to 🇯🇵 Japan in Stage 1 to match!`
+          )}
+        </div>` : "";
 
       // Render TW×JP Multi-Select Match Board banner!
       const board = document.getElementById("tainan-match-board");
@@ -2489,9 +2744,11 @@
                 <span class="side-pick-tag jp">🇯🇵 ${t(`日本方已選 ${jpSet.size} 個`, `日本チーム：${jpSet.size} 個選択`, `JP picked ${jpSet.size}`)}</span>
                 <span style="color:var(--tj-ink-soft);font-size:12.5px;">🙈 ${t("目前秘密勾選中，彼此看不到對方選項喔！", "今は秘密モード！お互いの選択はまだ見えません", "Secret mode: each side's picks stay hidden until reveal!")}</span>
               </div>
+              ${sameSideBanner}
             </div>
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-              <button class="btn btn-primary btn-sm" onclick="toggleTaiwanReveal(true)">🎉 ${t("一起揭曉對中幾個！", "せーのでマッチ発表！", "Reveal Matches!")}</button>
+              <button class="btn btn-outline btn-sm" onclick="manualRefreshTaiwan()">🔄 ${t("刷新同步", "同期更新", "Refresh")}</button>
+              <button class="btn btn-primary btn-sm" id="tainan-reveal-btn" data-step="2" onclick="toggleTaiwanReveal(true)">🎉 ${t("一起揭曉對中幾個！", "せーのでマッチ発表！", "Reveal Matches!")}</button>
             </div>`;
         } else {
           const matchedSpots = TAIWAN_SPOTS.filter(s => matchedIds.includes(s.id));
@@ -2513,6 +2770,7 @@
                   ? matchedSpots.map(ms => `<button class="match-spot-chip" onclick="selectTainanSpot('${ms.id}')">✨ ${t(ms.shortName, ms.shortJp || ms.shortName, ms.shortEn || ms.shortName).replace("★ ", "")}</button>`).join("")
                   : `<span style="font-size:12.5px;color:var(--tj-ink-soft);">${t("（可以繼續加選景點即時看對中變化喔！）", "（そのまま追加で選んでマッチを増やしてもOK！）", "(You can still toggle more picks live!)")}</span>`}
               </div>
+              ${sameSideBanner}
             </div>
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
               <button class="btn btn-outline btn-sm" onclick="toggleTaiwanReveal(false)">🙈 ${t("重新隱藏", "もう一度隠す", "Hide Picks")}</button>
@@ -2626,6 +2884,7 @@
     function syncPosterJpSchool(v) {
       room.poster.jpSchool = v;
       renderPosterCanvas();
+      updateStepGuides();
       clearTimeout(_jpSchoolTimer);
       _jpSchoolTimer = setTimeout(() => syncWrite("poster/jpSchool", v), 260);
     }
@@ -2840,6 +3099,7 @@
       document.querySelectorAll(".nav-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
       if (tabId === "campus") setTimeout(renderCampus3D, 30);
       if (tabId === "poster") renderPosterCanvas();
+      updateStepGuides();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
     function syncNavigateTo(tabId) {
@@ -2860,24 +3120,34 @@
       nav4: { "zh-jp": "台南景點投票", jp: "台南スポット", en: "Tainan Vote" },
       nav5: { "zh-jp": "紀念海報", jp: "記念ポスター", en: "Poster" },
       hudSyn: { "zh-jp": "小組默契值 Synergy", jp: "チーム相性 Synergy", en: "Team Synergy" },
+      stepNowTag: { "zh-jp": "👉 點這裡", jp: "👉 ここをタップ", en: "👉 Click Here" },
+      stepNowFill: { "zh-jp": "👉 填名字並按加入", jp: "👉 名前入力→参加", en: "👉 Type & Join" },
+      stepNowStart: { "zh-jp": "👉 點這裡開始", jp: "👉 ここからスタート", en: "👉 Start Here" },
+      stepNowFillSchool: { "zh-jp": "👉 請填校名", jp: "👉 学校名を入力", en: "👉 Enter School" },
+      teacherToolsLabel: { "zh-jp": "🛠️ 老師／測試工具（學生免按）：", jp: "🛠️ 先生・テスト用（生徒は操作不要）：", en: "🛠️ Teacher / Test Tools:" },
       lobbyStep1: {
-        "zh-jp": "1. 你是哪一方的同學？（選日本會自動切換日本語介面！） / どちらの学校？",
-        jp: "1. どちらの学校の生徒ですか？（選ぶと日本語モードになります！）",
-        en: "1. Which school are you from? (Sets your personal language!)"
+        "zh-jp": "你是哪一方的同學？（選日本會自動切換日本語介面！）",
+        jp: "どちらの学校の生徒ですか？（選ぶと日本語モードになります！）",
+        en: "Which school are you from? (Sets your personal language!)"
       },
       lobbyStep2: {
-        "zh-jp": "2. 選擇你們的 Zoom 分組房間（第 1～9 組）",
-        jp: "2. Zoom のブレイクアウトルーム番号を選んでね（1〜9班）",
-        en: "2. Pick your Zoom Breakout Room (Group 1–9)"
+        "zh-jp": "選擇你們的 Zoom 分組房間（第 1～9 組）",
+        jp: "Zoom のブレイクアウトルーム番号を選んでね（1〜9班）",
+        en: "Pick your Zoom Breakout Room (Group 1–9)"
       },
       lobbyStep3: {
-        "zh-jp": "3. 選頭像＋輸入你自己的暱稱（支援中文／假名／英文）",
-        jp: "3. アイコンを選んで自分のニックネームを入力しよう！",
-        en: "3. Pick an avatar & enter your nickname"
+        "zh-jp": "選頭像＋輸入暱稱，再按「🚀 加入小組房間！」",
+        jp: "アイコン選択＋ニックネーム入力後「🚀 グループに参加！」を押してね",
+        en: "Pick an avatar, type your nickname & click Join!"
+      },
+      lobbyStep4: {
+        "zh-jp": "兩邊組員都出現在上面名單後，點下方開始闖關！",
+        jp: "台湾・日本のメンバーが揃ったら、下を押してゲームへ進もう！",
+        en: "Once teammates appear above, click below to start!"
       },
       btnJoin: { "zh-jp": "🚀 加入小組房間！", jp: "🚀 グループに参加！", en: "🚀 Join Room!" },
-      btnSim: { "zh-jp": "🤖 加入模擬日本隊友（單機試玩用）", jp: "🤖 テスト用メンバーを追加", en: "🤖 Add Demo Teammates" },
-      btnSyncCfg: { "zh-jp": "☁️ 設定 Firebase 跨國連線", jp: "☁️ Firebase 同期設定", en: "☁️ Firebase Sync Setup" },
+      btnSim: { "zh-jp": "🤖 模擬隊友", jp: "🤖 テスト用メンバー", en: "🤖 Demo Teammates" },
+      btnSyncCfg: { "zh-jp": "☁️ Firebase 設定", jp: "☁️ Firebase 設定", en: "☁️ Firebase Setup" },
       btnCopyLink: { "zh-jp": "🔗 複製此組連結", jp: "🔗 ルームリンクをコピー", en: "🔗 Copy Group Link" },
       btnLeaveRoom: { "zh-jp": "🚪 退出此組", jp: "🚪 退出する", en: "🚪 Leave Group" },
       btnResetRoom: { "zh-jp": "🔄 重置本組", jp: "🔄 班をリセット", en: "🔄 Reset Group" },
@@ -2941,16 +3211,16 @@
       btnBackLobby: { "zh-jp": "👥 回報到頁", jp: "👥 参加ページへ", en: "👥 Back to Lobby" },
       posterPanelTitle: { "zh-jp": "🎨 共同客製小組紀念海報（即時同步！）", jp: "🎨 みんなで記念ポスターをカスタマイズ！", en: "🎨 Customize Group Poster (Live Sync!)" },
       posterJpSchoolLabel: {
-        "zh-jp": "1. 🇯🇵 日本學校名稱（請日方同學填寫校名，即時印在海報上！）",
-        jp: "1. 🇯🇵 あなたの学校名を入力してね（ポスターにそのまま印字されます！）",
-        en: "1. 🇯🇵 Japan Partner School Name (Printed live on your poster!)"
+        "zh-jp": "🇯🇵 日本學校名稱（請日方同學填寫校名，即時印在海報上！）",
+        jp: "🇯🇵 あなたの学校名を入力してね（ポスターにそのまま印字されます！）",
+        en: "🇯🇵 Japan Partner School Name (Printed live on your poster!)"
       },
-      posterThemeLabel: { "zh-jp": "2. 海報配色", jp: "2. ポスターカラー", en: "2. Poster Theme" },
+      posterThemeLabel: { "zh-jp": "海報配色", jp: "ポスターカラー", en: "Poster Theme" },
       themeLantern: { "zh-jp": "🏮 府城古磚紅", jp: "🏮 台南レンガ赤", en: "🏮 Tainan Brick Red" },
       themeJade: { "zh-jp": "🌿 南光翠綠", jp: "🌿 南光グリーン", en: "🌿 Nankuang Jade" },
       themeSunset: { "zh-jp": "🌅 台南夕陽", jp: "🌅 台南サンセット", en: "🌅 Tainan Sunset" },
-      posterMottoLabel: { "zh-jp": "3. 小組宣言／留給彼此的話", jp: "3. グループメッセージ（お互いへの一言）", en: "3. Group Message / Motto" },
-      posterVibesLabel: { "zh-jp": "4. 共同興趣標籤（任何組員點選都會同步！）", jp: "4. 共通の趣味タグ（タップで全員に同期！）", en: "4. Shared Interest Tags (Synced Live!)" },
+      posterMottoLabel: { "zh-jp": "小組宣言／留給彼此的話", jp: "グループメッセージ（お互いへの一言）", en: "Group Message / Motto" },
+      posterVibesLabel: { "zh-jp": "共同興趣標籤（任何組員點選都會同步！）", jp: "共通の趣味タグ（タップで全員に同期！）", en: "Shared Interest Tags (Synced Live!)" },
       posterSaveTip: {
         "zh-jp": "🎉 雙邊都能各自下載保存！台灣同學跟日本同學只要點「下載小組紀念海報」，就能把這張包含大家自己輸入的名字、默契等級與共同回憶的海報永久留念！",
         jp: "🎉 台湾も日本もそれぞれ保存OK！「記念ポスターを保存」を押すと、全員の名前・相性ランク・思い出が詰まったPNG画像をダウンロードできます！",
@@ -2975,6 +3245,146 @@
         en: "🧪 Test multiplayer without Firebase: open two browser tabs on the same group to see instant local sync!"
       }
     };
+
+    /* =====================================================================
+       DYNAMIC STEP-BY-STEP VISUAL GUIDE ENGINE (BOLD BORDERS + NUMBERED STEPS)
+       ===================================================================== */
+    function updateStepGuides() {
+      const setZone = (id, dotId, num, state) => {
+        const z = document.getElementById(id);
+        const d = document.getElementById(dotId);
+        if (z) {
+          z.classList.toggle("guide-now", state === "now");
+          z.classList.toggle("guide-done", state === "done");
+        }
+        if (d) d.textContent = state === "done" ? "✓" : String(num);
+      };
+      const setBtn = (id, on) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle("btn-guide-now", !!on);
+      };
+      const setArea = (id, tagId, on, tagText) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle("area-guide-now", !!on);
+        const tag = document.getElementById(tagId);
+        if (tag) tag.innerHTML = on && tagText ? `<div class="area-step-tag">${tagText}</div>` : "";
+      };
+
+      const pill = document.getElementById("next-step-pill");
+      const text = document.getElementById("next-step-text");
+      const setBanner = (stepLabel, msg) => {
+        if (pill) pill.textContent = stepLabel;
+        if (text) text.textContent = msg;
+      };
+
+      // --- STAGE 1: LOBBY ---
+      const amJoined = !!room.members?.[MY_UID];
+      const nameTyped = (document.getElementById("my-name-input")?.value || "").trim().length > 0;
+      setZone("lobby-step-1", "lobby-dot-1", 1, amJoined ? "done" : "idle");
+      setZone("lobby-step-2", "lobby-dot-2", 2, amJoined ? "done" : "idle");
+      setZone("lobby-step-3", "lobby-dot-3", 3, amJoined ? "done" : "now");
+      setZone("lobby-step-4", "lobby-dot-4", 4, amJoined ? "now" : "idle");
+      setBtn("btn-join-room", !amJoined && nameTyped);
+      setBtn("btn-go-games", amJoined);
+
+      // --- STAGE 2: 4 GAMES ---
+      const ffMyAns = room.ff.answers?.[MY_UID] !== undefined;
+      const ffRev = !!room.ff.revealed;
+      setArea("ff-choices", "ff-step-tag", !ffRev && !ffMyAns, t("👉 STEP 1：請點下方 A / B / C / D 選一個答案！", "👉 STEP 1：下の A〜D から答えを1つ選んでね！", "👉 STEP 1: Pick A, B, C, or D below!"));
+      setBtn("ff-reveal-btn", !ffRev && ffMyAns);
+      setBtn("ff-next-btn", ffRev);
+
+      const totMyVote = room.tot.votes?.[MY_UID] !== undefined;
+      const totRev = !!room.tot.revealed;
+      setArea("tot-grid", "tot-step-tag", !totRev && !totMyVote, t("👉 STEP 1：請點左邊或右邊大卡片，偷偷選一個！", "👉 STEP 1：左か右のカードをこっそり選んでね！", "👉 STEP 1: Tap Left or Right card secretly!"));
+      setBtn("tot-reveal-btn", !totRev && totMyVote);
+      setBtn("tot-next-btn", totRev);
+
+      const relayIdx = room.relay.idx % RELAY_CARDS.length;
+      const relayPassed = !!room.relay.passed?.["r" + relayIdx];
+      setBtn("relay-pass-btn", !relayPassed);
+      setBtn("relay-next-btn", relayPassed);
+
+      const memMatchedCount = Object.keys(room.memory.matched || {}).length;
+      const memDone = memMatchedCount >= MEMORY_ITEMS.length;
+      const isMyMemTurn = room.memory.turn === localState.mySide;
+      setArea("memory-grid", "mem-step-tag", !memDone && isMyMemTurn, t("👉 STEP 1：現在輪到你這台電腦！請點 2 張卡片翻開！", "👉 STEP 1：あなたのターン！カードを2枚めくろう！", "👉 STEP 1: Your turn! Tap 2 cards to flip!"));
+      setBtn("btn-go-campus", memDone);
+
+      // --- STAGE 3: 3D CAMPUS ---
+      const solvedCount = Object.keys(room.campus.solved || {}).length;
+      const campusHunting = room.campus.huntMode && solvedCount < HUNT_CLUES.length;
+      const isTwGuide = localState.mySide === "tw";
+      const huntBannerEl = document.getElementById("hunt-banner");
+      const campusMapEl = document.getElementById("campus-map-card");
+      if (huntBannerEl) huntBannerEl.classList.toggle("area-guide-now", campusHunting && isTwGuide);
+      if (campusMapEl) campusMapEl.classList.toggle("area-guide-now", campusHunting && !isTwGuide);
+
+      // --- STAGE 4: TAINAN VOTE ---
+      const { mySet, matchedIds } = getTainanMatchStats();
+      const twRev = !!room.taiwan.revealed;
+      setArea("tw-cards-grid", "tw-step-tag", !twRev && mySet.size === 0, t("👉 STEP 1：點卡片右下角「❤️ 想去（複選）」勾選你喜歡的台南景點！", "👉 STEP 1：カード右下の「❤️ 行きたい」を押して複数選んでね！", "👉 STEP 1: Click ❤️ Pick on any Tainan spots you want to visit!"));
+      setBtn("tainan-reveal-btn", !twRev && mySet.size > 0);
+      setBtn("btn-go-poster", twRev);
+
+      // --- STAGE 5: POSTER ---
+      const hasJpSchool = (room.poster.jpSchool || "").trim().length > 0;
+      setZone("poster-step-1", "poster-dot-1", 1, hasJpSchool ? "done" : "now");
+      setZone("poster-step-2", "poster-dot-2", 2, "idle");
+      setZone("poster-step-3", "poster-dot-3", 3, "idle");
+      setZone("poster-step-4", "poster-dot-4", 4, "idle");
+      setBtn("btn-download-poster", hasJpSchool);
+
+      // --- TOP GLOBAL NEXT-STEP RIBBON ---
+      const tab = localState.activeTab;
+      if (tab === "lobby") {
+        if (!amJoined) {
+          setBanner(
+            t("👉 第 1 關・步驟 3", "👉 STEP 3", "👉 STEP 3"),
+            nameTyped
+              ? t("太棒了！現在請按有紅框數字「3」的【🚀 加入小組房間！】按鈕！", "バッチリ！赤い枠の「3」【🚀 グループに参加！】を押してね！", "Great! Now click the glowing #3 [🚀 Join Room!] button!")
+              : t("確認上方 1 學校、2 組別後，請在紅框「3」輸入你的暱稱並按【🚀 加入小組房間！】", "1 学校・2 班を確認したら、赤い枠「3」にニックネームを入力して参加を押そう！", "Check #1 School & #2 Group, then type your name in #3 and click Join!")
+          );
+        } else {
+          setBanner(
+            t("👉 第 1 關・步驟 4", "👉 STEP 4", "👉 STEP 4"),
+            t("報到完成！確認台日組員都在右側名單後，按紅框「4」綠色按鈕進入第 2 關！", "参加完了！メンバーが揃ったら赤い枠「4」の緑ボタンを押してゲームへ！", "Joined! Once teammates appear on the right, click glowing #4 to start!")
+          );
+        }
+      } else if (tab === "games") {
+        const gt = room.gameTab || "ff";
+        if (gt === "ff") {
+          if (!ffRev && !ffMyAns) setBanner("👉 STEP 1", t("請在下方紅框 4 個選項中，點選一個你覺得正確的意思！", "赤い枠の A〜D から正しいと思う意味を1つ選んでね！", "Pick one answer (A–D) inside the glowing box below!"));
+          else if (!ffRev) setBanner("👉 STEP 2", t("你選好了！等台日兩邊都選完，按紅框「2」【👀 全組開獎揭曉！】", "選択完了！両チームが選んだら赤い枠「2」【👀 全員一斉オープン！】を押そう！", "Voted! When both sides are ready, click #2 [👀 Reveal Answers!]"));
+          else setBanner("👉 STEP 3", t("揭曉完畢！聊完台日意思差異後，按紅框「3」【下一題 →】或切換其他小遊戲！", "解説を見たら赤い枠「3」【次の問題 →】か他のミニゲームへ進もう！", "Revealed! Click #3 [Next Question →] or try the next mini-game!"));
+        } else if (gt === "tot") {
+          if (!totRev && !totMyVote) setBanner("👉 STEP 1", t("請點選下方紅框的左邊或右邊大卡片，秘密投票！", "下の赤い枠から、どちらか好きな方をこっそり選んでね！", "Secretly tap the Left or Right card below!"));
+          else if (!totRev) setBanner("👉 STEP 2", t("選好囉！等兩邊都選完，按紅框「2」【✨ 一起翻牌看默契！】", "選択完了！両方が選んだら赤い枠「2」【✨ せーので公開！】を押そう！", "Picked! When both sides finish, click #2 [✨ Reveal Votes!]"));
+          else setBanner("👉 STEP 3", t("默契揭曉！聊完原因後按紅框「3」【下一題話題 →】！", "理由を話し合ったら赤い枠「3」【次のテーマ →】を押してね！", "Revealed! Click #3 [Next Topic →] to keep going!"));
+        } else if (gt === "relay") {
+          if (!relayPassed) setBanner("👉 STEP 1 → 2", t("先按「1」聽標準發音唸出來，唸完後由對方按紅框「2」【發音超棒！過關】！", "「1」でお手本を聴いて発音！できたら相手が赤い枠「2」【クリア】を押そう！", "Tap #1 to listen & speak aloud, then partner clicks #2 [Pass]!"));
+          else setBanner("👉 STEP 3", t("過關加默契值！按紅框「3」【下一句 →】繼續挑戰！", "クリア！赤い枠「3」【次のフレーズ →】で次へ進もう！", "Passed! Click #3 [Next →] for the next phrase!"));
+        } else {
+          if (memDone) setBanner("👉 NEXT", t("🎉 6 對全配對完成！請按右上角紅框【前往第 3 關：3D 校園尋寶 →】！", "🎉 全ペア完成！右上の赤い枠【第3ステージ：3D学校探検へ →】を押してね！", "🎉 All pairs matched! Click the glowing [Next: Stage 3 3D Campus →] button!"));
+          else if (isMyMemTurn) setBanner("👉 STEP 1", t("輪到你這台電腦！請在下方紅框點 2 張卡片翻開（可在 Zoom 問對方編號）！", "あなたの番！下の赤い枠からカードを2枚めくってね！", "Your turn! Flip 2 cards inside the glowing grid below!"));
+          else setBanner("⏳ WAIT", t("現在輪到對方翻牌！請看螢幕並在 Zoom 唸出卡片編號提示對方喔！", "今は相手のターン！Zoomでカード番号をヒントに出して応援しよう！", "Partner's turn to flip—call out card numbers on Zoom to help!"));
+        }
+      } else if (tab === "campus") {
+        if (campusHunting) {
+          if (isTwGuide) setBanner("👉 STEP 1", t("台灣指揮官任務：看下方紅框裡的「黃色秘密目標」，用說的指揮日本同學點出來！（台灣不用點破關）", "台湾ガイド役：赤い枠の秘密スポットを口頭で日本チームに伝えよう！", "TW Guide: Read the secret target inside the red box & verbally guide Japan!"));
+          else setBanner("👉 STEP 2", t("日本尋寶手任務：聽台灣同學提示，在下方紅框的 3D 校園旋轉並點擊目標建築！", "日本チーム担当：台湾のヒントを聞いて、下の赤い枠の3Dマップで建物をクリック！", "JP Seeker: Listen to Taiwan and click the building inside the red-framed 3D campus!"));
+        } else {
+          setBanner("👉 STEP 3", t("尋寶全破（或自由逛模式）！點按建築看實景照，逛完點紅框「3」前往第 4 關！", "探検クリア！校舎の写真を見たら赤い枠「3」から第4ステージへ進もう！", "Hunt complete! Click any building to view photos, or click #3 for Stage 4!"));
+        }
+      } else if (tab === "taiwan") {
+        if (!twRev && mySet.size === 0) setBanner("👉 STEP 1", t("請在右側紅框景點中，點卡片右下角「❤️ 想去（複選）」勾選你喜歡的台南景點！", "右の赤い枠から、行きたい台南スポットの「❤️ 行きたい」をいくつでも押してね！", "Click [❤️ Pick] on your favorite Tainan spots inside the red-framed cards!"));
+        else if (!twRev) setBanner("👉 STEP 2", t(`你已選了 ${mySet.size} 個！可繼續複選，等台日兩邊都勾好就按紅框「2」【🎉 一起揭曉對中幾個！】`, `${mySet.size} 個選択中！両チームが選び終わったら赤い枠「2」【🎉 せーのでマッチ発表！】を押そう！`, `${mySet.size} picked! When both sides finish, click #2 [🎉 Reveal Matches!]`));
+        else setBanner("👉 STEP 3", t(`揭曉完成（共對中 ${matchedIds.length} 個）！聊完景點後按右上紅框「3」【🏆 前往領取小組紀念海報 →】！`, `結果発表（${matchedIds.length}個マッチ）！右上の赤い枠「3」【🏆 記念ポスターを作る →】へ進もう！`, `Revealed (${matchedIds.length} matched)! Click #3 [🏆 Create Keepsake Poster →]!`));
+      } else if (tab === "poster") {
+        if (!hasJpSchool) setBanner("👉 STEP 1", t("請在右側紅框「1」輸入日本夥伴學校的校名，海報標題就會即時印出來！", "右の赤い枠「1」に日本の学校名を入力してね！ポスターにすぐ反映されます！", "Type the Japan partner school name in red-framed #1 on the right!"));
+        else setBanner("👉 STEP 5", t("太美了！確認校名、宣言與標籤沒問題後，按左下紅框「5」【📥 下載小組紀念海報 (PNG)】保存！", "完成！左下の赤い枠「5」【📥 記念ポスターを保存 (PNG)】を押して保存しよう！", "Looks awesome! Click glowing #5 [📥 Download Keepsake Poster (PNG)] to save!"));
+      }
+    }
 
     function renderAll() {
       // Sync active game subtab
@@ -3011,6 +3421,7 @@
       renderCampusUI();
       renderTaiwan();
       renderPosterUI();
+      updateStepGuides();
     }
 
     document.querySelectorAll(".nav-tab").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
